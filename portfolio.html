@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spandan Das | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0A0F1E;
+      --navy-mid: #131929;
+      --navy-card: #1A2236;
+      --indigo: #5B6EF5;
+      --indigo-light: #7B8CF7;
+      --amber: #F5A623;
+      --slate: #8B92A8;
+      --text: #E8EBFF;
+      --text-muted: #8B92A8;
+      --white: #F8F9FF;
+      --border: rgba(91,110,245,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--navy);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--slate);
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 20px;
+      transition: color 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--white);
+      border-bottom-color: var(--indigo);
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      overflow: hidden;
+    }
+
+    /* animated dot-grid background */
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(91,110,245,0.22) 1px, transparent 1px);
+      background-size: 36px 36px;
+      animation: gridDrift 18s linear infinite;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(10,15,30,0) 0%, var(--navy) 80%);
+    }
+
+    @keyframes gridDrift {
+      from { background-position: 0 0; }
+      to   { background-position: 36px 36px; }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--indigo-light);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(40px, 8vw, 76px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    header h1 span {
+      color: var(--indigo);
+    }
+
+    .hero-sub {
+      margin-top: 20px;
+      font-size: 17px;
+      color: var(--slate);
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta {
+      margin-top: 40px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .btn-primary {
+      background: var(--indigo);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(91,110,245,0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(91,110,245,0.45);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(91,110,245,0.08);
+      transform: translateY(-2px);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      margin-bottom: 10px;
+    }
+
+    .section h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .section p, .section li {
+      color: var(--slate);
+      font-size: 16px;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 12px;
+    }
+
+    .about-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .about-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--indigo-light);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .about-card p {
+      font-size: 15px;
+      color: var(--slate);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .skill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+
+    .skill-tag:hover {
+      border-color: var(--indigo);
+      color: var(--white);
+      background: rgba(91,110,245,0.1);
+    }
+
+    .skill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--indigo);
+      flex-shrink: 0;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .project-card {
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px 24px;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+      border-color: rgba(91,110,245,0.4);
+    }
+
+    .project-icon {
+      font-size: 26px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    /* ── HOBBIES ── */
+    .hobbies-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+      list-style: none;
+    }
+
+    .hobbies-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 15px;
+      color: var(--slate);
+    }
+
+    .hobbies-list li span.emoji {
+      font-size: 20px;
+    }
+
+    /* ── QUOTE ── */
+    .quote-block {
+      border-left: 3px solid var(--indigo);
+      padding: 20px 28px;
+      background: var(--navy-card);
+      border-radius: 0 12px 12px 0;
+      margin-top: 8px;
+    }
+
+    .quote-block p {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--navy-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      text-decoration: none;
+      transition: border-color 0.2s, background 0.2s, transform 0.18s;
+    }
+
+    .contact-link:hover {
+      border-color: var(--indigo);
+      background: rgba(91,110,245,0.07);
+      transform: translateY(-2px);
+    }
+
+    .contact-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(91,110,245,0.18);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .contact-info span {
+      display: block;
+    }
+
+    .contact-info .contact-label {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--indigo-light);
+      margin-bottom: 3px;
+    }
+
+    .contact-info .contact-value {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      color: var(--slate);
+    }
+
+    footer span {
+      color: var(--indigo-light);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 620px) {
+      nav a { padding: 13px 11px; font-size: 11px; letter-spacing: 0.04em; }
+      .about-grid, .projects-grid, .contact-grid, .hobbies-list { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header::before { animation: none; }
+      .btn, .project-card, .skill-tag, .contact-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#hobbies">Interests</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Open to opportunities</span>
+    <h1>Spandan<br><span>Das</span></h1>
+    <p class="hero-sub">Engineering meets data — building things that think, analyse, and solve.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="section-label">Introduction</div>
+  <h2>About Me</h2>
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Who I am</h3>
+      <p>A Mechanical Engineering graduate now pursuing an MBA, with a genuine passion for data analytics, machine learning, and building things with code.</p>
+    </div>
+    <div class="about-card">
+      <h3>What drives me</h3>
+      <p>I like solving real-world problems at the intersection of technology and business — turning messy data into clear decisions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <span class="skill-tag"><span class="skill-dot"></span>Python</span>
+    <span class="skill-tag"><span class="skill-dot"></span>C++</span>
+    <span class="skill-tag"><span class="skill-dot"></span>JavaScript</span>
+    <span class="skill-tag"><span class="skill-dot"></span>HTML &amp; CSS</span>
+    <span class="skill-tag"><span class="skill-dot"></span>SQL</span>
+    <span class="skill-tag"><span class="skill-dot"></span>Excel</span>
+    <span class="skill-tag"><span class="skill-dot"></span>Machine Learning</span>
+    <span class="skill-tag"><span class="skill-dot"></span>Data Analytics</span>
+    <span class="skill-tag"><span class="skill-dot"></span>React</span>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-label">Work</div>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <span class="project-icon">🎮</span>
+      <h3>Hangman Game</h3>
+      <p>A fully interactive word-guessing game built in React with component-based state management.</p>
+    </div>
+    <div class="project-card">
+      <span class="project-icon">📈</span>
+      <h3>Teacher–Pupil Ratio Forecasting</h3>
+      <p>Applied linear regression to forecast educational ratios — surfacing trends in real-world data.</p>
+    </div>
+    <div class="project-card">
+      <span class="project-icon">📊</span>
+      <h3>Investment Data Dashboard</h3>
+      <p>End-to-end analysis of customer investment behaviour, visualised in an interactive dashboard.</p>
+    </div>
+    <div class="project-card">
+      <span class="project-icon">🌐</span>
+      <h3>Personal Portfolio Website</h3>
+      <p>This site — designed and built from scratch using HTML and CSS, then redesigned with Claude.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="hobbies">
+  <div class="section-label">Beyond work</div>
+  <h2>Hobbies &amp; Interests</h2>
+  <ul class="hobbies-list">
+    <li><span class="emoji">⚽</span> Watching &amp; following football</li>
+    <li><span class="emoji">🤖</span> Learning ML &amp; AI</li>
+    <li><span class="emoji">🎵</span> Listening to music</li>
+    <li><span class="emoji">🎤</span> Making covers</li>
+    <li><span class="emoji">🔭</span> Exploring new technologies</li>
+  </ul>
+</section>
+
+<section class="section">
+  <div class="section-label">Philosophy</div>
+  <h2>Favourite Quote</h2>
+  <div class="quote-block">
+    <p>"Success is the sum of small efforts, repeated day in and day out."</p>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-label">Reach out</div>
+  <h2>Contact</h2>
+  <div class="contact-grid">
+    <a href="mailto:spandandas430@gmail.com" class="contact-link">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-info">
+        <span class="contact-label">Email</span>
+        <span class="contact-value">spandandas430@gmail.com</span>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/spandan-das-a90a55293" target="_blank" rel="noopener" class="contact-link">
+      <div class="contact-icon">💼</div>
+      <div class="contact-info">
+        <span class="contact-label">LinkedIn</span>
+        <span class="contact-value">spandan-das-a90a55293</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span>Spandan Das</span> — Built with HTML &amp; CSS
+</footer>
+
+</body>
+</html>
